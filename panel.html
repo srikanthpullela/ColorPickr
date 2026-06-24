@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ColorPickr</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 256 256" width="30" height="30" aria-hidden="true">
+          <defs>
+            <linearGradient id="bm" x1="210" y1="46" x2="44" y2="212" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#ff3b30"/>
+              <stop offset="0.11" stop-color="#ff9500"/>
+              <stop offset="0.22" stop-color="#ffcc00"/>
+              <stop offset="0.33" stop-color="#34c759"/>
+              <stop offset="0.44" stop-color="#00c7be"/>
+              <stop offset="0.55" stop-color="#32ade6"/>
+              <stop offset="0.66" stop-color="#007aff"/>
+              <stop offset="0.77" stop-color="#5856d6"/>
+              <stop offset="0.88" stop-color="#af52de"/>
+              <stop offset="1" stop-color="#ff2d55"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#bm)" stroke="rgba(20,20,24,0.5)" stroke-width="6" stroke-linejoin="round" d="M224,67.3a35.79,35.79,0,0,0-11.26-25.66c-14-13.28-36.72-12.78-50.62,1.13L138.8,66.2a24,24,0,0,0-33.14.77l-5,5a16,16,0,0,0,0,22.64l2,2.06-51,51a39.75,39.75,0,0,0-10.53,38l-8,18.41A13.68,13.68,0,0,0,36,219.3a15.92,15.92,0,0,0,17.71,3.35L71.23,215a39.89,39.89,0,0,0,37.06-10.75l51-51,2.06,2.06a16,16,0,0,0,22.62,0l5-5a24,24,0,0,0,.74-33.18l23.75-23.87A35.75,35.75,0,0,0,224,67.3ZM97,193a24,24,0,0,1-24,6,8,8,0,0,0-5.55.31l-18.1,7.91L57,189.41a8,8,0,0,0,.25-5.75A23.88,23.88,0,0,1,63,159l51-51,33.94,34Z"/>
+        </svg>
+        <span class="brand-name">ColorPickr</span>
+      </div>
+      <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.49.49 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58ZM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2Z"/></svg>
+      </button>
+    </header>
+
+    <!-- Eyedropper hero -->
+    <section class="hero">
+      <button id="pickBtn" class="pick-btn">
+        <svg class="pick-icon" viewBox="0 0 256 256" width="24" height="24" aria-hidden="true">
+          <path fill="#fff" d="M224,67.3a35.79,35.79,0,0,0-11.26-25.66c-14-13.28-36.72-12.78-50.62,1.13L138.8,66.2a24,24,0,0,0-33.14.77l-5,5a16,16,0,0,0,0,22.64l2,2.06-51,51a39.75,39.75,0,0,0-10.53,38l-8,18.41A13.68,13.68,0,0,0,36,219.3a15.92,15.92,0,0,0,17.71,3.35L71.23,215a39.89,39.89,0,0,0,37.06-10.75l51-51,2.06,2.06a16,16,0,0,0,22.62,0l5-5a24,24,0,0,0,.74-33.18l23.75-23.87A35.75,35.75,0,0,0,224,67.3ZM97,193a24,24,0,0,1-24,6,8,8,0,0,0-5.55.31l-18.1,7.91L57,189.41a8,8,0,0,0,.25-5.75A23.88,23.88,0,0,1,63,159l51-51,33.94,34Z"/>
+        </svg>
+        <span>Pick a Color</span>
+      </button>
+      <p id="pickHint" class="hint">Click, then move over the page — a magnifier appears next to your cursor so you can see the exact pixel. Click to grab the color.</p>
+    </section>
+
+    <!-- Current color preview -->
+    <section class="preview-wrap">
+      <div id="preview" class="preview">
+        <div class="preview-checker"></div>
+        <div id="previewFill" class="preview-fill"></div>
+        <button id="saveColorBtn" class="save-color-btn" title="Save to palette" aria-label="Save color">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="m12 17.3-6.18 3.7 1.64-7.03L2 9.24l7.19-.61L12 2l2.81 6.63 7.19.61-5.46 4.73L18.18 21z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Interactive picker -->
+    <section class="picker">
+      <div id="svArea" class="sv-area">
+        <canvas id="svCanvas" width="320" height="150"></canvas>
+        <div id="svThumb" class="sv-thumb"></div>
+      </div>
+      <div class="sliders">
+        <div class="slider-row">
+          <div id="hueTrack" class="slider hue-slider"><div id="hueThumb" class="slider-thumb"></div></div>
+        </div>
+        <div class="slider-row">
+          <div id="alphaTrack" class="slider alpha-slider">
+            <div class="alpha-checker"></div>
+            <div id="alphaGradient" class="alpha-gradient"></div>
+            <div id="alphaThumb" class="slider-thumb"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="formats">Formats</button>
+      <button class="tab" data-tab="history">History</button>
+      <button class="tab" data-tab="saved">Saved</button>
+    </nav>
+
+    <!-- Formats panel -->
+    <section id="tab-formats" class="tab-panel active">
+      <div class="input-row">
+        <input id="colorInput" class="color-input" type="text" spellcheck="false"
+               placeholder="#3b82f6, rgb(59,130,246), hsl(...)" />
+        <button id="applyInput" class="ghost-btn">Set</button>
+      </div>
+      <ul id="formatList" class="format-list"></ul>
+    </section>
+
+    <!-- History panel -->
+    <section id="tab-history" class="tab-panel">
+      <div class="panel-head">
+        <span class="panel-title">Picked history</span>
+        <button id="clearHistory" class="text-btn">Clear all</button>
+      </div>
+      <div id="historyGrid" class="swatch-grid"></div>
+      <p id="historyEmpty" class="empty">No colors yet — pick one to start your history.</p>
+    </section>
+
+    <!-- Saved panel -->
+    <section id="tab-saved" class="tab-panel">
+      <div class="panel-head">
+        <span class="panel-title">Saved palette</span>
+        <button id="clearSaved" class="text-btn">Clear all</button>
+      </div>
+      <div id="savedGrid" class="swatch-grid"></div>
+      <p id="savedEmpty" class="empty">Star a color to save it here.</p>
+    </section>
+
+    <!-- Settings sheet -->
+    <div id="settingsSheet" class="sheet" hidden>
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <span>Settings</span>
+          <button id="closeSettings" class="icon-btn" aria-label="Close">✕</button>
+        </div>
+        <label class="setting">
+          <span>Auto-copy on pick</span>
+          <input type="checkbox" id="autoCopy" />
+        </label>
+        <label class="setting">
+          <span>Auto-copy format</span>
+          <select id="autoCopyFormat">
+            <option>HEX</option><option>HEX8</option><option>RGB</option>
+            <option>RGBA</option><option>HSL</option><option>HSLA</option>
+            <option>HSV</option><option>CMYK</option>
+          </select>
+        </label>
+        <label class="setting">
+          <span>Lowercase hex</span>
+          <input type="checkbox" id="lowercaseHex" checked />
+        </label>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast" hidden></div>
+  </div>
+
+  <script src="color.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>
