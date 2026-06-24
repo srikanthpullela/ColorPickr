@@ -4,7 +4,6 @@
   "version": "1.0.0",
   "description": "A modern color picker: native eyedropper with magnifier, every color format (HEX/RGB/HSL/HSV/CMYK), copy, and persistent history.",
   "permissions": ["storage", "sidePanel", "scripting", "tabs", "activeTab"],
-  "host_permissions": ["<all_urls>"],
   "action": {
     "default_title": "Open ColorPickr",
     "default_icon": {

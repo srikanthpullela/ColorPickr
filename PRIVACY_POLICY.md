@@ -73,10 +73,9 @@ The Extension requests only the permissions required to function:
 | --- | --- |
 | `storage` | Save your color history, saved palette, and preferences locally. |
 | `sidePanel` | Display the ColorPickr interface in Chrome's side panel. |
-| `activeTab` | Access the tab you are currently viewing when you pick a color. |
+| `activeTab` | Temporarily access only the tab you are currently viewing, when you click "Pick a Color", so the page can be captured and the magnifier shown. Access is granted per your action and is not persistent. No broad or all-site access is requested. |
 | `tabs` | Identify the active tab in order to capture it and start the picker. |
 | `scripting` | Show the in-page magnifier/eyedropper overlay so you can pick a pixel. |
-| `host_permissions` (`<all_urls>`) | Capture the visible page and display the magnifier so colors can be picked from any site you choose. No page data is read, stored, or transmitted. |
 
 ## Children's Privacy
 
